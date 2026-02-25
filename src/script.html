@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<style>
+        html,body{
+                height: 100%;
+
+        }
+        .textarea{
+                padding: 10px;
+                margin: 5px 20% 0px 20%;
+                width: 50%;
+                border: 0.5px solid black;
+                height: 100%;
+                font-family: ;
+               
+        }
+        .btnStyle{
+                padding: 2px;
+                margin-bottom: 10px;
+        }
+        .top{
+                padding: 10px;
+                margin: 5px 20% 0px 20%;
+        }
+        .textArea{
+                padding: 10px;
+                margin: 5px 20% 0px 20%;
+                width: 50%;
+                border: 0.5px solid black;
+                height: 100%;
+        }
+</style>
+<script>
+        let completeText, text, startText, endText;
+        let isHTML = RegExp.prototype.test.bind(/(<([^>]+)>)/i);
+        function getSelectedText(){
+                //get the whole text
+                completeText = document.getElementById('msg').innerHTML;
+                text = window.getSelection();
+                var startIndex = completeText.indexOf(text);
+                var endIndex = '';
+        if(startIndex!=0){
+        endIndex = startIndex + text.toString().length;
+        }
+        else if(startIndex==0){
+        endIndex = text.toString().length;
+        }
+        startText = completeText.substring(0, startIndex);
+        endText = completeText.substring(endIndex,completeText.length);
+        }
+        function setToH1(){
+                getSelectedText();
+                //set the text to textArea
+                if (isHTML(startText) || startText.length==''){
+                document.getElementById('msg').innerHTML = "<h1>"+text.toString()+"</h1><br>"+ endText;
+        }
+        else{
+        document.getElementById('msg').innerHTML = startText +"<br>"+ "<h1>"+text.toString()+"</h1><br>"+ endText;
+        }
+        }
+        function setBold(){
+                getSelectedText();
+                //set the text to textArea
+                document.getElementById('msg').innerHTML = startText + '<span style="font-weight: bold;">'+text.toString()+"</span>" + endText;
+                }
+        function setItalic(){
+                getSelectedText();
+                //set the text to textArea
+                document.getElementById('msg').innerHTML = startText + '<span style="font-style: italic;">'+text.toString()+"</span>" + endText;
+                }
+        function setUnderline(){
+                getSelectedText();
+                //set the text to textArea
+                document.getElementById('msg').innerHTML = startText + '<span style="text-decoration: underline;">'+text.toString()+"</span>" + endText;
+                        }
+        function setRight(){
+                document.getElementById('msg').style.textAlign = "right";
+                        }       
+        function setLeft(){
+                document.getElementById('msg').style.textAlign = "left";
+                        }
+        function setCenter(){
+                document.getElementById('msg').style.textAlign = "center";
+                        }
+        function setJustify(){
+                document.getElementById('msg').style.textAlign = "justify";
+                        }
+        function setFontFace(){
+                getSelectedText();
+                var fontname = document.getElementById('font').value;
+        if(fontname=='Arial'){
+        document.getElementById('msg').innerHTML = startText + '<span style="font-family: Arial;">'+text.toString()+"</span>" + endText;
+        }
+        else if(fontname=='Times New Roman'){
+        document.getElementById('msg').innerHTML = startText + '<span style="font-family: Times New Roman;">'+text.toString()+"</span>" + endText;
+        }
+        }
+                
+</script>
+<body>
+        <div class="top">
+                <input type="button" onclick="setToH1()" value="Heading 1" class="btnStyle">
+                <input type="button" onclick="setBold()" value="B" class="btnStyle">
+                <input type="button" onclick="setItalic()" value="I" class="btnStyle">
+                <input type="button" onclick="setUnderline()" value="U" class="btnStyle">
+                <button type="button" onclick="setLeft()" value = "left" class="btnStyle"><i class="fa fa-align-left"></i></button>
+                <button type="button" onclick="setCenter()" value = "Center" class="btnStyle"><i class="fa fa-align-center"></i></button>
+                <button type="button" onclick="setRight()" value = "Right" class="btnStyle"><i class="fa fa-align-right"></i></button>
+                <button type="button" onclick="setJustify()" value = "Justify" class="btnStyle"><i class="fa fa-align-justify"></i></button>
+                <select name="" id="font" onchange="setFontFace()">
+                        <option value="">Change Font</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Arial, Helvetica, sans-serif">sans-serif</option>
+                </select>
+        </div>
+                
+        <div name="" id="msg" class="textArea" contenteditable autofocus></div>
+
+        
+</body>
+</html>
